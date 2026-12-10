@@ -32,6 +32,6 @@ jobs:
     steps:
       # The action checks out every branch itself, and only when some branch could go.
       - name: Delete merged and stale branches
-        uses: Sottti/.github/actions/branch-cleanup@d181b9998ad62945817b9bfa9ef3b428c4e4923c # develop
+        uses: Sottti/.github/actions/branch-cleanup@b8443aa6b1e464559fcd2668a57909eb855be919 # develop
         with:
           dry-run: ${{ inputs.dry_run || false }}
