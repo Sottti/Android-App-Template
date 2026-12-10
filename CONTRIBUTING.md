@@ -4,11 +4,11 @@ Thanks for helping improve Android App Template.
 
 ## Workflow
 
-1. Fork the repository.
-2. Create a focused branch from `develop`.
-3. Keep changes small enough to review.
-4. Run the relevant checks before opening a pull request.
-5. Open a pull request using the template and describe the behavior change.
+1. Work from the latest `develop`.
+2. Keep changes small enough to review.
+3. Run the relevant checks before pushing.
+4. Describe the behavior change in the commit message and push straight to `develop`.
+   Never open a pull request.
 
 ## Local Checks
 

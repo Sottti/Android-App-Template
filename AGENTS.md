@@ -9,9 +9,9 @@
 - Use kotlin coroutines for asynchronous programming.
 - Prefer multiplatform solutions where applicable.
 
-## Creating GitHub issues and pull requests
+## Creating GitHub issues
 
-Before composing an issue or PR title or body, read the current
+Before composing an issue title or body, read the current
 [shared contribution guide](https://github.com/Sottti/.github/blob/develop/CONTRIBUTING.md)
 and the appropriate template from `Sottti/.github` on `develop`:
 
@@ -21,8 +21,6 @@ gh api 'repos/Sottti/.github/contents/CONTRIBUTING.md?ref=develop' -H 'Accept: a
 gh api 'repos/Sottti/.github/contents/.github/ISSUE_TEMPLATE/bug_report.md?ref=develop' -H 'Accept: application/vnd.github.raw+json'
 # For other issues:
 gh api 'repos/Sottti/.github/contents/.github/ISSUE_TEMPLATE/task.md?ref=develop' -H 'Accept: application/vnd.github.raw+json'
-# For a pull request:
-gh api 'repos/Sottti/.github/contents/.github/pull_request_template.md?ref=develop' -H 'Accept: application/vnd.github.raw+json'
 ```
 
 Apply the shared title rules and fill the selected template before submitting.
@@ -33,9 +31,10 @@ read, report that limitation instead of silently assuming a local copy is curren
 
 Follow this repository's [contribution and verification guidance](CONTRIBUTING.md).
 
-Before merging a pull request, read the shared
-[merge requirements](https://github.com/Sottti/.github/blob/develop/CONTRIBUTING.md#protected-branches-and-merge-requirements),
-including the one local peer review every pull request needs before it merges.
+## Landing changes
+
+Never open a pull request (owner, 10 December 2026): commit and push straight to `develop`. If work is blocked or incomplete, stop and tell the owner instead. Pull requests that Dependabot opens itself may still be reviewed and merged.
+Before pushing, get one local fresh-agent peer review of the exact change.
 
 ## Second opinions
 
