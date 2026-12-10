@@ -40,7 +40,7 @@ class CiPolicyTest < Minitest::Test
     workflow = config(".github/workflows/branch-cleanup.yml")
     events = workflow.fetch("on") { workflow.fetch(true) }
     assert_equal %w[schedule workflow_dispatch], events.keys.sort
-    assert_equal [{ "cron" => "48 3 * * 0", "timezone" => "Europe/Madrid" }], events.fetch("schedule")
+    assert_equal [{ "cron" => "30 3 * * 0", "timezone" => "Europe/Madrid" }], events.fetch("schedule")
     assert_equal true, events.fetch("workflow_dispatch").fetch("inputs").fetch("dry_run").fetch("default")
     assert_equal({}, workflow.fetch("permissions"))
     job = workflow.fetch("jobs").fetch("cleanup")

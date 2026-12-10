@@ -5,7 +5,7 @@ name: Branch cleanup
 # the rules: https://github.com/Sottti/.github/blob/develop/CONTRIBUTING.md#branch-cleanup
 on:
   schedule:
-    - cron: '48 3 * * 0'
+    - cron: '30 3 * * 0'
       timezone: Europe/Madrid
   workflow_dispatch:
     inputs:

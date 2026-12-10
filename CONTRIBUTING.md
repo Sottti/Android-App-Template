@@ -45,7 +45,7 @@ Keep managed CodeQL default setup disabled so it does not duplicate the advanced
 CodeQL workflow.
 
 [Branch cleanup](.github/workflows/branch-cleanup.yml) is the one scheduled workflow
-(owner, 10 December 2026): on Sunday at 03:48 Europe/Madrid, or by hand on `develop`
+(owner, 10 December 2026): on Sunday at 03:30 Europe/Madrid, or by hand on `develop`
 as a dry run by default, it calls the
 [shared branch cleanup](https://github.com/Sottti/.github/blob/develop/CONTRIBUTING.md#branch-cleanup),
 pinned by commit SHA, because cloud sessions cannot delete the branches they push.
