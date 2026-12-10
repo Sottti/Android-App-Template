@@ -44,6 +44,13 @@ Use `pull_request`, not privileged `pull_request_target` or indirect caller chai
 Keep managed CodeQL default setup disabled so it does not duplicate the advanced
 CodeQL workflow.
 
+[Branch cleanup](.github/workflows/branch-cleanup.yml) is the one scheduled workflow
+(owner, 10 December 2026): on Sunday at 03:48 Europe/Madrid, or by hand on `develop`
+as a dry run by default, it calls the
+[shared branch cleanup](https://github.com/Sottti/.github/blob/develop/CONTRIBUTING.md#branch-cleanup),
+pinned by commit SHA, because cloud sessions cannot delete the branches they push.
+It runs no verification, and ends after a few API calls when every branch always stays.
+
 Dependabot version updates run monthly on the first day at 03:17 Europe/Madrid,
 with automatic rebasing disabled. This separate dependency-update schedule and
 the existing security-update settings remain unchanged.

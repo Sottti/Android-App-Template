@@ -1,0 +1,37 @@
+name: Branch cleanup
+
+# Cloud sessions can push branches but cannot delete them, so this deletes the branches whose
+# work is done or abandoned (owner, 10 December 2026). The shared action in Sottti/.github owns
+# the rules: https://github.com/Sottti/.github/blob/develop/CONTRIBUTING.md#branch-cleanup
+on:
+  schedule:
+    - cron: '48 3 * * 0'
+      timezone: Europe/Madrid
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: List the branches it would delete, without deleting them.
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: branch-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.repository == 'Sottti/Android-App-Template' && github.ref == 'refs/heads/develop'
+    name: Delete merged and stale branches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      # The action checks out every branch itself, and only when some branch could go.
+      - name: Delete merged and stale branches
+        uses: Sottti/.github/actions/branch-cleanup@9bc734a55bb3355f7f00809ba5fcaa8afdd215aa # develop
+        with:
+          dry-run: ${{ inputs.dry_run || false }}

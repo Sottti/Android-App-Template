@@ -15,8 +15,9 @@ class CiPolicyTest < Minitest::Test
 
   def test_all_workflows_run_on_every_pr_or_trusted_manual_dispatch
     paths = Dir[File.join(ROOT, ".github/workflows/*.{yml,yaml}")]
-    assert_equal %w[android.yml codeql.yml], paths.map { |p| File.basename(p) }.sort
-    paths.each do |path|
+    assert_equal %w[android.yml branch-cleanup.yml codeql.yml], paths.map { |p| File.basename(p) }.sort
+    # The branch cleanup is the one weekly workflow, checked below (owner, 10 December 2026).
+    paths.reject { |p| File.basename(p) == "branch-cleanup.yml" }.each do |path|
       workflow = YAML.load_file(path)
       events = workflow.fetch("on") { workflow.fetch(true) }
       assert_equal %w[pull_request workflow_dispatch], events.keys.sort, path
@@ -31,6 +32,24 @@ class CiPolicyTest < Minitest::Test
         refute job.key?("uses"), "Automatic reusable callers are outside this policy"
       end
     end
+  end
+
+  # Cloud sessions can push branches but cannot delete them, so a weekly or manual run on
+  # develop calls the shared action in Sottti/.github, pinned by commit SHA.
+  def test_branch_cleanup_runs_weekly_or_by_hand_through_the_pinned_shared_action
+    workflow = config(".github/workflows/branch-cleanup.yml")
+    events = workflow.fetch("on") { workflow.fetch(true) }
+    assert_equal %w[schedule workflow_dispatch], events.keys.sort
+    assert_equal [{ "cron" => "48 3 * * 0", "timezone" => "Europe/Madrid" }], events.fetch("schedule")
+    assert_equal true, events.fetch("workflow_dispatch").fetch("inputs").fetch("dry_run").fetch("default")
+    assert_equal({}, workflow.fetch("permissions"))
+    job = workflow.fetch("jobs").fetch("cleanup")
+    assert_equal "github.repository == 'Sottti/Android-App-Template' && github.ref == 'refs/heads/develop'", job.fetch("if")
+    assert_equal({ "contents" => "write", "pull-requests" => "read" }, job.fetch("permissions"))
+    steps = job.fetch("steps")
+    assert_equal 1, steps.length
+    assert_match %r{\ASottti/\.github/actions/branch-cleanup@[0-9a-f]{40}\z}, steps.first.fetch("uses")
+    assert_equal({ "dry-run" => "${{ inputs.dry_run || false }}" }, steps.first.fetch("with"))
   end
 
   def test_android_verification_and_failure_reports_are_retained
