@@ -36,9 +36,12 @@ manual dispatch from `develop`. There is no CI cron schedule and no push or
 post-merge run. Superseded runs are cancelled per workflow and PR number;
 different PRs do not cancel each other.
 
-This is an owner-approved PR-CI exception for this public repository. Keep all
-existing validation commands, reports, coverage thresholds and failure behavior.
-Run local checks and independent review before merge, and inspect the actual PR
+This is an owner-approved PR-CI exception for this public repository. It covers
+only the pull requests that still exist: Dependabot's, and any the owner explicitly
+asks for. A day-to-day change pushed straight to `develop` gets no CI run; it relies
+on local checks and an independent review before the push. Keep all existing validation
+commands, reports, coverage thresholds and failure behavior. For a pull request,
+run local checks and independent review before merge, and inspect the actual PR
 checks. Do not add required status gates or change unrelated branch protections.
 Use `pull_request`, not privileged `pull_request_target` or indirect caller chains.
 Keep managed CodeQL default setup disabled so it does not duplicate the advanced
@@ -67,7 +70,7 @@ For manual recovery, select **Run workflow** on **Android CI** or **CodeQL** wit
 jobs. Inspect each run's exact SHA, job/step outcomes and reports. A skipped job
 is not a pass, and runner/billing admission failure is not test execution. Do
 not add automatic retries. Local and manual results apply to their tested
-revision and do not replace the actual PR result.
+revision and do not replace a pull request's actual PR result.
 
 Use the owner's existing GitHub Actions failure-email notifications. Workflow
 YAML cannot configure or prove email delivery. Keep shared policy guidance in
@@ -75,6 +78,10 @@ YAML cannot configure or prove email delivery. Keep shared policy guidance in
 aligned with this exception; other repositories retain their approved cadence.
 
 ## Pull Requests
+
+Pull requests are not the default (owner, 10 December 2026): changes go straight to
+`develop`, as the steps above say. This section applies only to Dependabot's pull
+requests and any the owner explicitly asks for.
 
 Use the [shared pull request template](https://github.com/Sottti/.github/blob/develop/.github/pull_request_template.md)
 and follow the [shared issue and pull request title guidance](https://github.com/Sottti/.github/blob/develop/CONTRIBUTING.md#issue-and-pull-request-titles).
