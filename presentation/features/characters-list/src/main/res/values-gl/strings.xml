@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="characters_list_title">Lista de personaxes</string>
+    <string name="characters_list_pagination_error">Non puidemos cargar máis personaxes.</string>
+    <string name="characters_list_pagination_error_retry">Tentar de novo</string>
+</resources>

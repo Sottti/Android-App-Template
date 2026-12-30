@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="characters_list_title">Figurenliste</string>
+    <string name="characters_list_pagination_error">Weitere Figuren konnten nicht geladen werden.</string>
+    <string name="characters_list_pagination_error_retry">Erneut versuchen</string>
+</resources>

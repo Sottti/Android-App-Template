@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_button_text_default">Erneut versuchen</string>
+    <string name="error_primary_text_default">Hoppla!</string>
+    <string name="error_secondary_text_default">Etwas ist schiefgelaufen. &#10;Wir versuchen, es so schnell wie möglich zu beheben.</string>
+</resources>

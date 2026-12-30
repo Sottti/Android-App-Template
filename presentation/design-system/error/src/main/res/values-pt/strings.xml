@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_button_text_default">Tentar novamente</string>
+    <string name="error_primary_text_default">Ups!</string>
+    <string name="error_secondary_text_default">Algo correu mal. &#10;Vamos tentar resolver o problema o mais depressa possível.</string>
+</resources>

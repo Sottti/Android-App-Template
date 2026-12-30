@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_primary_text_default">Rien ici pour l’instant</string>
+    <string name="empty_secondary_text_default">Tirez vers le bas pour actualiser ou revenez plus tard.</string>
+</resources>

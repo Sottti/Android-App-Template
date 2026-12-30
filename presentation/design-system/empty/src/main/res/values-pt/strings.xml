@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_primary_text_default">Ainda não há nada aqui</string>
+    <string name="empty_secondary_text_default">Puxe para atualizar ou volte mais tarde.</string>
+</resources>

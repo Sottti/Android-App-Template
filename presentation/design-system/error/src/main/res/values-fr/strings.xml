@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_button_text_default">Réessayer</string>
+    <string name="error_primary_text_default">Oups\u00A0!</string>
+    <string name="error_secondary_text_default">Un problème est survenu. &#10;Nous allons vite y remédier.</string>
+</resources>

@@ -15,6 +15,10 @@ android {
         testInstrumentationRunner = "com.sottti.android.app.template.app.HiltTestRunner"
     }
 
+    androidResources {
+        generateLocaleConfig = true
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
