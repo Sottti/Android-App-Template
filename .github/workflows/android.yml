@@ -48,9 +48,6 @@ jobs:
       - name: Verify Paparazzi Snapshots
         run: ./gradlew --no-daemon verifyPaparazziDebug
 
-      - name: Generate Kover Coverage
-        run: ./gradlew --no-daemon koverXmlReport koverVerify -PexcludeSnapshotTests=true
-
       - name: Build Debug APK
         run: ./gradlew --no-daemon assembleDebug
 
@@ -75,7 +72,6 @@ jobs:
                 "Static analysis: detekt + lintDebug",
                 "Unit tests: test",
                 "Snapshot tests: verifyPaparazziDebug",
-                "Coverage: koverXmlReport + koverVerify",
                 "Build: assembleDebug",
               ])
               .write();

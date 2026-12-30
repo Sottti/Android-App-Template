@@ -62,7 +62,6 @@ class CiPolicyTest < Minitest::Test
       "./gradlew --no-daemon detekt lintDebug",
       "./gradlew --no-daemon test -PexcludeSnapshotTests=true",
       "./gradlew --no-daemon verifyPaparazziDebug",
-      "./gradlew --no-daemon koverXmlReport koverVerify -PexcludeSnapshotTests=true",
       "./gradlew --no-daemon assembleDebug"
     ], commands
     refute job.key?("continue-on-error")

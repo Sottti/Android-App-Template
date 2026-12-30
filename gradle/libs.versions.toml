@@ -18,7 +18,6 @@ junit = "4.13.2"
 kotlin = "2.4.0"
 kotlin-ksp = "2.3.12"
 kotlin-serialization = "1.11.0"
-kover = "0.9.8"
 ktor = "3.5.0"
 lifecycle = "2.10.0"
 material = "1.14.0"
@@ -102,5 +101,4 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "kotlin-ksp" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 paparazzi = { id = "app.cash.paparazzi", version.ref = "paparazzi" }

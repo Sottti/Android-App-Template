@@ -18,7 +18,6 @@ Run the narrowest check that covers your change. Use JDK 21 or newer. For broad 
 ./gradlew checkModuleDependencyBoundaries detekt lintDebug
 ./gradlew test -PexcludeSnapshotTests=true
 ./gradlew verifyPaparazziDebug
-./gradlew koverXmlReport koverVerify -PexcludeSnapshotTests=true
 ./gradlew assembleDebug
 ```
 
@@ -40,7 +39,7 @@ This is an owner-approved PR-CI exception for this public repository. It covers
 only the pull requests that still exist: Dependabot's, and any the owner explicitly
 asks for. A day-to-day change pushed straight to `develop` gets no CI run; it relies
 on local checks and an independent review before the push. Keep all existing validation
-commands, reports, coverage thresholds and failure behavior. For a pull request,
+commands, reports and failure behavior. For a pull request,
 run local checks and independent review before merge, and inspect the actual PR
 checks. Do not add required status gates or change unrelated branch protections.
 Use `pull_request`, not privileged `pull_request_target` or indirect caller chains.

@@ -141,8 +141,8 @@ The local/unit and screenshot commands match the suites run by the [CI workflow]
   `stateInWhileSubscribed` and `observeConfigurationChanges` for concise and lifecycle-aware state
   management in ViewModels.
 * **Build hygiene:** Shared Gradle configuration enables Kotlin explicit API mode and context
-  parameters. Detekt and Android lint provide static analysis, Kover provides coverage checks, and
-  module dependency checks enforce architectural boundaries.
+  parameters. Detekt and Android lint provide static analysis, and module dependency checks enforce
+  architectural boundaries.
 * **Testable system features:** The `data/system-features` module exposes fake managers backed by
   Turbine-based tests, showcasing how to stub system services when exercising the settings feature.
 * **Streamlined startup:** A Hilt-enabled `Application`, splash activity, and edge-to-edge
